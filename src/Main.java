@@ -1,20 +1,40 @@
-import java.util.Scanner;
-
 public class Main {
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
 
-        System.out.print("Nhập địa chỉ email: ");
-        String email = scanner.nextLine().trim();
+        long startTime;
+        long endTime;
 
-        String regex = "^[A-Za-z0-9._]+@[A-Za-z0-9.]+\\.[A-Za-z]{2,6}$";
+        // String
+        startTime = System.currentTimeMillis();
 
-        if (email.matches(regex)) {
-            System.out.println("Email hợp lệ");
-        } else {
-            System.out.println("Email không hợp lệ");
+        String str = "Hello";
+        for (int i = 0; i < 1_000_000; i++) {
+            str += " World";
         }
 
-        scanner.close();
+        endTime = System.currentTimeMillis();
+        System.out.println("String: " + (endTime - startTime) + " ms");
+
+        // StringBuilder
+        startTime = System.currentTimeMillis();
+
+        StringBuilder sb = new StringBuilder("Hello");
+        for (int i = 0; i < 1_000_000; i++) {
+            sb.append(" World");
+        }
+
+        endTime = System.currentTimeMillis();
+        System.out.println("StringBuilder: " + (endTime - startTime) + " ms");
+
+        // StringBuffer
+        startTime = System.currentTimeMillis();
+
+        StringBuffer sbf = new StringBuffer("Hello");
+        for (int i = 0; i < 1_000_000; i++) {
+            sbf.append(" World");
+        }
+
+        endTime = System.currentTimeMillis();
+        System.out.println("StringBuffer: " + (endTime - startTime) + " ms");
     }
 }
